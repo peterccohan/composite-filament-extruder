@@ -4,7 +4,7 @@ Ideas I've considered for this extruder, including the ones I dropped, and why. 
 
 Status key: **Adopted** (part of the plan), **Backup** (fallback if the plan fails), **Considering** (open), **Rejected** (dropped, with the reason).
 
-Numbers marked "est." are hand calculations, not measurements.
+Numbers marked "est." are hand calculations, not measurements. Drawings for the heater and the motor test wiring are in [Drawings](#drawings) at the end.
 
 ## Summary
 
@@ -18,9 +18,11 @@ Numbers marked "est." are hand calculations, not measurements.
 | [Custom 24 V band heater](#custom-24-v-band-heater) | Heater | Dropped (never shipped) |
 | [Nichrome wire wrap](#nichrome-wire-wrap) | Heater | Adopted (not built yet) |
 | [Cartridge heaters in a split aluminum block](#cartridge-heaters-in-a-split-aluminum-block) | Heater | Backup |
+| [MK8 printer heater blocks strapped to the barrel](#mk8-printer-heater-blocks) | Heater | Backup (cheaper) |
 | [Cartridges C-clamped straight to the barrel](#cartridges-c-clamped-to-the-barrel) | Heater | Rejected |
 | [Aluminum foil instead of a solid block](#aluminum-foil-block) | Heater | Rejected |
 | [Copper wire instead of nichrome](#copper-wire-heater) | Heater | Rejected |
+| [Mica-insulated heater wire](#mica-insulated-heater-wire) | Heater | Leads only |
 | [Silicone strip heater](#other-heaters) | Heater | Rejected |
 | [Stock 120/230 V band heater](#other-heaters) | Heater | Rejected |
 
@@ -102,9 +104,12 @@ Numbers marked "est." are hand calculations, not measurements.
 
 - **Why:** No machining, wraps the full pipe like a band heater, sized exactly for 24 V, and all parts are available in the US.
 - **Design (est.):** 20 AWG Nichrome 80 at 0.635 Ω/ft. 5.2 Ω gives about 110 W at 24 V and 4.6 A, which takes about 8.25 ft (2.5 m), or about 28 turns at a 2 mm pitch. That heats a zone about 56 mm long at about 2.3 W/cm².
-- At 30 V the same coil makes about 170 W, so the firmware PWM cap limits it.
-- **Build:** Mica (or Kapton) electrical insulation on the pipe, bare wire wound at 2 mm pitch, furnace cement over it, then rockwool. No solder at the ends: fold the ends back and twist, then use screw terminals.
-- **Safety:** Connect the pipe to supply negative so a short trips the bench supply's current limit. Keep the 240 °C thermal fuse in series. Check that the wire-to-pipe resistance reads open before the first heat.
+- The supply stays at 24 V. At 30 V the coil would make about 170 W, but the drivers and the buck converter share the same bus. 110 W is enough once the barrel is insulated.
+- **Current budget (est.):** coil 4.6 A, both drivers about 1-2 A, ESP32 about 0.1 A. That's 6-7 A total on the 10 A supply, which is less than the 6.3 A the band heater alone would have drawn.
+- **22 AWG also works:** about 5.1 ft and 18 turns at a 3 mm pitch. The thinner wire runs about twice as hot per unit of surface, so 20 AWG is the first choice.
+- **Build:** Two wraps of mica paper (one 70 × 180 mm strip) on the pipe, bare wire wound at 2 mm pitch, furnace cement over it, then rockwool. No solder at the ends: fold the ends back and twist, then use screw terminals. See [sheet 1](#drawings).
+- **Safety:** Connect the pipe to supply negative so a short trips the bench supply's current limit. Check that the wire-to-pipe resistance reads open before the first heat.
+- **Thermal fuse goes on the +24 V side of the coil.** The MOSFET switches the ground side, so one end of the coil is always at +24 V. If the coil touches the barrel, current flows to ground without passing through the MOSFET, so the firmware can't turn it off. With the fuse on the ground side, that current would bypass the fuse too. On the +24 V side, every path through the coil passes the fuse first. See [sheet 3](#drawings).
 
 ### Cartridge heaters in a split aluminum block
 
@@ -116,7 +121,16 @@ Numbers marked "est." are hand calculations, not measurements.
 - **Against:** 80 W total is only enough with insulation. Melting about 0.5 kg/h of PLA takes roughly 45 W (est.).
 - **Against:** ARTME's block is sold out and sized for their barrel, so I'd have to make one.
 - **No-lathe version:** 1/2" 6061 flat bar, a 1-1/16" hole saw for the bore, a slit to the edge like a shaft collar, and an M5 clamp bolt. Drill the two 6 mm cartridge holes in from the edge.
-- **Mounting:** Ream the cartridge holes to 6.0 mm, since a loose fit burns cartridges out. Hold each with an M3 set screw and use high-temperature paste. Use spring washers on the clamp bolts, because aluminum expands about 0.05 mm more than the steel pipe across this bore when hot (est.).
+- **Mounting:** Ream the cartridge holes to 6.0 mm, since a loose fit burns cartridges out. Hold each with an M3 set screw and use high-temperature paste. Use spring washers on the clamp bolts, because aluminum expands about 0.05 mm more than the steel pipe across this bore when hot (est.). See [sheet 2](#drawings).
+
+### MK8 printer heater blocks
+
+**Idea:** Buy standard MK8 heater blocks (20 × 20 × 10 mm, 6 mm cartridge hole, about $12 for 10) and strap one to the top and one to the bottom of the barrel with hose clamps and paste.
+
+**Status:** Backup. Cheaper and easier than machining the split block, but a worse thermal joint.
+
+- The cartridge gets the snug bore it needs, so it won't burn out.
+- The weak point moves to the flat block on the round pipe. Contact is a strip about 3 mm wide, so each 40 W block runs about 30 °C hotter than the barrel (est.). It works, but the paste can dry out and the heat goes into two narrow strips.
 
 ### Cartridges C-clamped to the barrel
 
@@ -146,6 +160,16 @@ Numbers marked "est." are hand calculations, not measurements.
 - Thin enough copper means magnet wire, whose enamel is rated to about 240 °C at best. Copper also oxidizes at those temperatures, and its resistance nearly doubles by 250 °C.
 - Copper heaters do work in PCB heated beds, but those only reach about 110 °C.
 
+### Mica-insulated heater wire
+
+**Idea:** Buy heater wire that comes with mica and fiberglass insulation instead of bare nichrome.
+
+**Status:** Rejected for the coil. Used for the hot leads.
+
+- Most "mica heater wire" (type MG) has a nickel-plated copper conductor. It's made to carry current to a heater, not to be one, so it has the same problem as copper.
+- Built-in insulation would also add a layer between the wire and the pipe. Separate mica paper plus furnace cement transfers heat better.
+- 20 AWG MG wire is right for the first ~15 cm of lead from the coil terminals, where ordinary insulation would soften.
+
 ### Other heaters
 
 - **Silicone strip or pad heater:** Rejected. Most are rated to about 200–230 °C, which leaves no margin over the melt temperature.
@@ -156,3 +180,32 @@ Numbers marked "est." are hand calculations, not measurements.
 
 - [ ] Measure the brass cap: outside diameter and end-wall thickness.
 - [ ] Update the heater section of [BUILD_GUIDE.md](BUILD_GUIDE.md), which still describes the band heater.
+- [ ] Replace [wiring.png](docs/img/wiring.png) and Part W with sheet 3: thermal fuse on the +24 V side, about 5.2 Ω at check C2, CAN instead of STEP/DIR.
+
+## Drawings
+
+Concept drawings, not built yet. The SVG next to each PNG can be edited.
+
+### Sheet 1: Nichrome barrel heater
+
+![Section through the barrel axis showing the 3/4 inch pipe, two wraps of mica paper, 28 turns of 20 AWG nichrome at 2 mm pitch, furnace cement over the winding, 25 mm rockwool with a foil wrap, a 240 degree C thermal fuse on the cement, the thermocouple clamp between the coil and the brass cap, and both coil tails leaving downward to screw terminals. Dimensions: coil 56 mm long, ending 14 mm from the cap and at least 40 mm from the feed slot.](docs/img/heater-nichrome-wrap.png)
+
+Cut through the barrel, showing the layers from the pipe outward and where the coil sits along the barrel. The coil starts 14 mm from the cap so the thermocouple has room between them, and ends at least 40 mm before the feed slot so pellets don't soften early. The radial layers are drawn thicker than true size.
+
+### Sheet 2: Cartridge clamp block (backup)
+
+![Section and side view of a 76 by 64 mm aluminum block cut from half-inch flat bar. A 27 mm bore holds the barrel. A slit runs from the bore to the bottom edge and is closed by an M5 cap screw in a counterbore with a spring washer. Two 6 mm reamed holes, 20 mm deep and 44 mm apart, hold the cartridge heaters, each locked by an M3 set screw from the side.](docs/img/heater-cartridge-clamp.png)
+
+The no-lathe version of the ARTME-style cartridge block: hole saw for the bore, hacksaw for the slit, drill press for everything else. Only needed if the nichrome coil fails.
+
+### Sheet 3: Heater wiring
+
+![Schematic: bench supply through a 15 A fuse and a normally closed e-stop to the 24 V bus. From the bus, the thermal fuse TF1 feeds the nichrome coil R1, then the MOSFET module Q1 switches the coil to ground. The ESP32 drives Q1 from GPIO23. A dashed outline marks TF1 and R1 as mounted on the barrel, and the barrel is bonded to ground.](docs/img/heater-wiring.png)
+
+Corrects the fuse position from the first wiring plan: the thermal fuse is now on the +24 V side of the coil, so a coil-to-barrel short still passes through it.
+
+### Sheet 4: Motor test wiring
+
+![Schematic for the gearbox bench test. The bench supply feeds +24 V and ground rails through lever connectors to both SERVO42D drivers. The ESP32 on USB connects GND, 3V3, GPIO21 and GPIO22 to an SN65HVD230 CAN transceiver, whose CANH and CANL lines run to driver 1 and on to driver 2, with a 120 ohm terminator at the driver 2 end. One shared ground wire joins the ESP32 side to the ground rail.](docs/img/can-test-wiring.png)
+
+Wiring for the first CAN test of the PLA gearbox. Driver 1's terminals each take two wires so the bus continues to driver 2. Chaining power through driver 1 is fine at this light load. The finished machine should have separate power runs to each driver.
