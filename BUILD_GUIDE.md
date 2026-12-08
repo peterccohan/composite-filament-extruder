@@ -364,4 +364,4 @@ Tie rods run z 60 – 167 (107 mm cut length) on the 57 mm bolt circle at 45°, 
 
 ---
 
-*Design by Peter Cohan. Rev 5 manual (November 2026) updated for the nichrome heater and CAN control in December 2026, organized with help from Claude (Anthropic).*
+*Build manual and renders built by hand in Onshape (CAD) then organized by Claude (anthropic)*
