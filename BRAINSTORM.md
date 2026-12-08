@@ -11,7 +11,8 @@ Numbers marked "est." are hand calculations, not measurements. Drawings for the 
 | Idea | Area | Status |
 |---|---|---|
 | [Vertical ("top-down") layout](#vertical-top-down-layout) | Frame | Rejected for v1 |
-| [Swappable M6 nozzles in the brass cap](#swappable-m6-nozzles-in-the-brass-cap) | Die | Considering |
+| [Rev 5 barrel end](#decided-rev-5-barrel-end) | Frame | Adopted |
+| [Swappable M6 nozzles in the die](#swappable-m6-nozzles-in-the-die) | Die | Considering |
 | [Printed drill and tap guide for the cap](#printed-drill-and-tap-guide) | Die | Considering |
 | [Buying a pre-made M6 adapter stack](#buying-a-pre-made-m6-adapter-stack) | Die | Rejected |
 | [Rockwool insulation and cover](#rockwool-insulation-and-cover) | Heater | Considering |
@@ -42,17 +43,17 @@ Numbers marked "est." are hand calculations, not measurements. Drawings for the 
 
 ## Die
 
-### Swappable M6 nozzles in the brass cap
+### Swappable M6 nozzles in the die
 
-**Idea:** Copy the ARTME 3D nozzle assembly. Tap the brass die cap M6×1 and screw in standard V6-style 3D printer nozzles instead of drilling a fixed 1.75 mm hole.
+**Idea:** Copy the ARTME 3D nozzle assembly. Tap the brass die M6×1 and screw in standard V6-style 3D printer nozzles instead of drilling a fixed 1.75 mm hole. In rev 5 the die is the 1/2 in brass hex plug, whose 12 mm hex body leaves room for the thread.
 
-**Status:** Considering. Depends on the cap's end-wall thickness, which I still need to measure.
+**Status:** Considering. Depends on the plug's solid end-wall thickness, which I still need to measure.
 
 - **For:** Carbon fiber wears dies. A worn nozzle is cheap to replace, and I can measure its bore before and after each CF batch to get wear data.
 - **For:** I can test different bore sizes without drilling new caps. Brass V6 nozzles come in 1.4 and 1.8 mm, which bracket 1.75 mm.
 - **Against:** Hardened steel nozzles only go up to about 1.2 mm, so the larger sizes are brass and will wear.
 - **Against:** The nozzle's narrow channel adds back-pressure. Watch the SERVO42D angle error on the first hot run.
-- **Requirement:** At least 4 mm of thread engagement in the cap. If the wall is thinner, use plain drilled caps instead.
+- **Requirement:** At least 4 mm of thread engagement in the plug. If the wall is thinner, use plain drilled plugs instead.
 - **Not planned:** No melt filter screen at first. A fine screen would catch fiber clumps and clog.
 
 ### Printed drill and tap guide
@@ -103,11 +104,12 @@ Numbers marked "est." are hand calculations, not measurements. Drawings for the 
 **Status:** Adopted. Parts not bought yet.
 
 - **Why:** No machining, wraps the full pipe like a band heater, sized exactly for 24 V, and all parts are available in the US.
-- **Design (est.):** 20 AWG Nichrome 80 at 0.635 Ω/ft. 5.2 Ω gives about 110 W at 24 V and 4.6 A, which takes about 8.25 ft (2.5 m), or about 28 turns at a 2 mm pitch. That heats a zone about 56 mm long at about 2.3 W/cm².
+- **Rev 5 design (est.):** 22 AWG Nichrome 80 at 1.015 Ω/ft, wound on the 1/2 in coupling (27.5 mm OD, 36 mm long). 5.2 Ω gives about 110 W at 24 V and 4.6 A, which takes about 5.1 ft, or 17 turns at a 1.75 mm pitch over about 30 mm. That puts about 4.2 W/cm² into the coupling, inside what mica band heaters run at.
+- **Why not 20 AWG on rev 5:** 20 AWG needs about 56 mm of winding at a 2 mm pitch, and the coupling only has 36 mm. 20 AWG still fits on the exposed nipple behind the coupling (about 35 turns), but then the heat sits farther from the die.
 - The supply stays at 24 V. At 30 V the coil would make about 170 W, but the drivers and the buck converter share the same bus. 110 W is enough once the barrel is insulated.
 - **Current budget (est.):** coil 4.6 A, both drivers about 1-2 A, ESP32 about 0.1 A. That's 6-7 A total on the 10 A supply, which is less than the 6.3 A the band heater alone would have drawn.
 - **22 AWG also works:** about 5.1 ft and 18 turns at a 3 mm pitch. The thinner wire runs about twice as hot per unit of surface, so 20 AWG is the first choice.
-- **Build:** Two wraps of mica paper (one 70 × 180 mm strip) on the pipe, bare wire wound at 2 mm pitch, furnace cement over it, then rockwool. No solder at the ends: fold the ends back and twist, then use screw terminals. See [sheet 1](#drawings).
+- **Build:** Two wraps of mica paper (one 30 × 185 mm strip) on the coupling, bare wire wound at 1.75 mm pitch, furnace cement over it, then rockwool. No solder at the ends: fold the ends back and twist, then use screw terminals. The thermocouple moves to the nipple just behind the coupling. See [sheet 1](#drawings).
 - **Safety:** Connect the pipe to supply negative so a short trips the bench supply's current limit. Check that the wire-to-pipe resistance reads open before the first heat.
 - **Thermal fuse goes on the +24 V side of the coil.** The MOSFET switches the ground side, so one end of the coil is always at +24 V. If the coil touches the barrel, current flows to ground without passing through the MOSFET, so the firmware can't turn it off. With the fuse on the ground side, that current would bypass the fuse too. On the +24 V side, every path through the coil passes the fuse first. See [sheet 3](#drawings).
 
@@ -176,9 +178,9 @@ Numbers marked "est." are hand calculations, not measurements. Drawings for the 
 - **Stock 120/230 V band heater:** Rejected. Keeping mains voltage out of the machine is a fixed decision. Running a 150 W, 120 V band at 30 V only gives about 9 W.
 - **Reordering a 24 V band heater:** Not pursuing. It's another multi-week wait with the same risk.
 
-## Open: two versions of the barrel end
+## Decided: rev 5 barrel end
 
-Two designs are on record and the build needs one. The printed auger case (Nov 30) belongs to rev 5.
+Two designs were on record. Rev 5 was chosen on Dec 8: its auger case is already printed, it keeps the barrel uncut, and it matches the Lyman screw size. [BUILD_GUIDE.md](BUILD_GUIDE.md) now describes rev 5, and [sheet 5](#drawings) shows the stack.
 
 | Part | Rev 5 "barebones" | Build guide v1 (this repo) |
 |---|---|---|
@@ -191,24 +193,25 @@ Two designs are on record and the build needs one. The printed auger case (Nov 3
 | Sensor | MAX6675 | MAX31855 |
 | Cooling | None (runs outdoors) | 24 V 80 mm fan |
 
-Sheet 1 and the M6 nozzle idea assume the v1 barrel and cap. The coil numbers barely change on the 1/2 in coupling (about 27.5 mm OD).
+Moving to rev 5 changed the heater wire from 20 to 22 AWG (see the nichrome section) and the die from the cap to the hex plug.
 
 ## Follow-ups
 
-- [ ] Choose rev 5 or build guide v1 for the barrel end, then update sheet 1 and the build guide to match.
-- [ ] Measure the die (cap or plug): outside diameter and end-wall thickness.
-- [ ] Update the heater section of [BUILD_GUIDE.md](BUILD_GUIDE.md), which still describes the band heater.
-- [ ] Replace [wiring.png](docs/img/wiring.png) and Part W with sheet 3: thermal fuse on the +24 V side, about 5.2 Ω at check C2, CAN instead of STEP/DIR.
+- [x] Choose the barrel end: rev 5 (Dec 8).
+- [x] Rewrite the build guide for rev 5, the nichrome heater and CAN.
+- [ ] Measure the coupling OD (27.5 mm assumed) and the hex plug's solid end wall.
+- [ ] Measure the flange bolt circle (57 mm assumed) and the collar width.
+- [ ] Rebuild the 3D renders and the interactive model for rev 5. The current ones show v1.
 
 ## Drawings
 
 Concept drawings, not built yet. The SVG next to each PNG can be edited.
 
-### Sheet 1: Nichrome barrel heater
+### Sheet 1: Nichrome heater, rev 5
 
-![Section through the barrel axis showing the 3/4 inch pipe, two wraps of mica paper, 28 turns of 20 AWG nichrome at 2 mm pitch, furnace cement over the winding, 25 mm rockwool with a foil wrap, a 240 degree C thermal fuse on the cement, the thermocouple clamp between the coil and the brass cap, and both coil tails leaving downward to screw terminals. Dimensions: coil 56 mm long, ending 14 mm from the cap and at least 40 mm from the feed slot.](docs/img/heater-nichrome-wrap.png)
+![Half section through the 1/2 inch coupling: the nipple threaded in from the left, the brass hex plug die on the right with its 1.75 mm hole, two wraps of mica paper, 17 turns of 22 AWG nichrome over 30 mm of the coupling, furnace cement, 25 mm of rockwool, the thermal fuse on the cement, and the thermocouple clamped on the nipple. The lower half shows the outside with both coil tails running down to screw terminals.](docs/img/heater-nichrome-wrap.png)
 
-Cut through the barrel, showing the layers from the pipe outward and where the coil sits along the barrel. The coil starts 14 mm from the cap so the thermocouple has room between them, and ends at least 40 mm before the feed slot so pellets don't soften early. The radial layers are drawn thicker than true size.
+The coil sits on the coupling between its raised end bands, so the heat is next to the die, where the band heater would have been. The thermocouple moved to the nipple because the coil now covers the coupling.
 
 ### Sheet 2: Cartridge clamp block (backup)
 
@@ -227,3 +230,9 @@ Corrects the fuse position from the first wiring plan: the thermal fuse is now o
 ![Schematic for the gearbox bench test. The bench supply feeds +24 V and ground rails through lever connectors to both SERVO42D drivers. The ESP32 on USB connects GND, 3V3, GPIO21 and GPIO22 to an SN65HVD230 CAN transceiver, whose CANH and CANL lines run to driver 1 and on to driver 2, with a 120 ohm terminator at the driver 2 end. One shared ground wire joins the ESP32 side to the ground rail.](docs/img/can-test-wiring.png)
 
 Wiring for the first CAN test of the PLA gearbox. Driver 1's terminals each take two wires so the bus continues to driver 2. Chaining power through driver 1 is fine at this light load. The finished machine should have separate power runs to each driver.
+
+### Sheet 5: Rev 5 stack
+
+![Proportional half section along the auger axis on the plywood base: gearbox plates, auger with hex, round shank and flight, thrust flange with the 51102 bearing and collar, printed auger case with the feed throat open on top under the hopper, MDF block, front flange, tie rod shown dashed, nipple, coupling with the coil, and the hex plug die. Feet and the MDF leg run down to the base, 110 mm below the axis.](docs/img/rev5-stack.png)
+
+The whole rev 5 barrel end in one view, with the z position of every part in the item list. It shows the thrust path: back-pressure goes from the collar into the 51102 and flange #2, then into the tie rods, and never into the gears.

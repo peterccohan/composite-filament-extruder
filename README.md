@@ -10,7 +10,7 @@ My [in-line carbon fiber loading experiment](https://github.com/peterccohan/carb
 
 This page is a design log. Build progress, CAD, and test data will be added as each stage is completed.
 
-**Build manual:** [BUILD_GUIDE.md](BUILD_GUIDE.md) has the full step-by-step build: parts, prep, gearbox, barrel, heater, wiring, firmware rules, and first-run checks. An interactive version with a 3D model is in [`docs/`](docs/).
+**Build manual:** [BUILD_GUIDE.md](BUILD_GUIDE.md) has the full rev 5 build: parts, prep, gearbox, barrel stack, nichrome heater, CAN wiring, firmware rules, and first-run checks. The interactive 3D model in [`docs/`](docs/) still shows the earlier v1 layout.
 
 **Brainstorm log:** [BRAINSTORM.md](BRAINSTORM.md) lists ideas I've considered, including ones I dropped, with the reasoning for each.
 
@@ -22,6 +22,9 @@ This page is a design log. Build progress, CAD, and test data will be added as e
 | Drive | Two NEMA 17 steppers with MKS SERVO42D closed-loop drivers, through a 3D-printed reduction gearbox | Wiper motor | Closed-loop steppers give a set, repeatable screw speed and can detect stalls. A single NEMA 17 lacks the torque for an auger, so two share the load and the gearbox multiplies it. |
 | Gearbox material | PAHT-CF (carbon-fiber nylon) | Standard PLA or PETG | Stiffer and more heat-tolerant than common filaments, which matters for gears under sustained load near a heated barrel. |
 | Power | All 24 V DC; heater run from a 30 V bench supply | 120 VAC heater | Keeps mains voltage out of a home-built machine and puts the heater and electronics on one low-voltage system. |
+| Barrel end (rev 5) | 1/2 in nipple and coupling, 5/8 in auger, printed auger case with the feed throat, 51102 thrust bearing on a second flange, brass hex plug die | v1: 3/4 in barrel with a slot cut in it, steel thrust bar, brass cap | Matches the proven Lyman screw size, keeps the barrel uncut, and the parts are already printed. |
+| Heater | Self-wound Nichrome 80 coil on the coupling, 5.2 Ω, 110 W at 24 V | Custom 24 V band heater | The band heater never shipped. Nichrome is sized exactly for 24 V and needs no machining. |
+| Motor control | CAN bus, one ID per driver | STEP/DIR wired to both drivers | Each motor can be run and logged on its own, and the drivers report speed and load. |
 | Budget | About $200 | | Uses motors and supplies already on hand where possible. |
 
 ## Requirements for Composite Work
