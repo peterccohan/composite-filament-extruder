@@ -221,7 +221,7 @@ The no-lathe version of the ARTME-style cartridge block: hole saw for the bore, 
 
 ### Sheet 3: Heater wiring
 
-![Schematic: bench supply through a 15 A fuse and a normally closed e-stop to the 24 V bus. From the bus, the thermal fuse TF1 feeds the nichrome coil R1, then the MOSFET module Q1 switches the coil to ground. The ESP32 drives Q1 from GPIO23. A dashed outline marks TF1 and R1 as mounted on the barrel, and the barrel is bonded to ground.](docs/img/heater-wiring.png)
+![Schematic: bench supply through its output button to the 24 V bus. From the bus, the thermal fuse TF1 feeds the nichrome coil R1, then the MOSFET module Q1 switches the coil to ground. The ESP32 drives Q1 from GPIO23. A dashed outline marks TF1 and R1 as mounted on the barrel, and the barrel is bonded to ground.](docs/img/heater-wiring.png)
 
 Corrects the fuse position from the first wiring plan: the thermal fuse is now on the +24 V side of the coil, so a coil-to-barrel short still passes through it.
 
