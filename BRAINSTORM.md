@@ -176,9 +176,27 @@ Numbers marked "est." are hand calculations, not measurements. Drawings for the 
 - **Stock 120/230 V band heater:** Rejected. Keeping mains voltage out of the machine is a fixed decision. Running a 150 W, 120 V band at 30 V only gives about 9 W.
 - **Reordering a 24 V band heater:** Not pursuing. It's another multi-week wait with the same risk.
 
+## Open: two versions of the barrel end
+
+Two designs are on record and the build needs one. The printed auger case (Nov 30) belongs to rev 5.
+
+| Part | Rev 5 "barebones" | Build guide v1 (this repo) |
+|---|---|---|
+| Auger | Irwin 5/8 × 17 in ship auger | Irwin 47412, 3/4 × 17 in |
+| Barrel | 1/2 in nipple + malleable coupling | 3/4 × 12 in black nipple |
+| Feed | Pellets drop through an 18 × 32 mm throat in the printed auger case; the barrel is not cut | 35 × 16 mm slot cut through the top of the barrel; hopper clamped over it |
+| Thrust | 51102 ball bearing, split collar, second flange | AXK1528 needle bearing, steel thrust bar |
+| Housing | Printed auger case, MDF plate, 4 tie rods | Printed bulkhead |
+| Die | 1/2 in NPT brass hex plug | 3/4 in brass cap |
+| Sensor | MAX6675 | MAX31855 |
+| Cooling | None (runs outdoors) | 24 V 80 mm fan |
+
+Sheet 1 and the M6 nozzle idea assume the v1 barrel and cap. The coil numbers barely change on the 1/2 in coupling (about 27.5 mm OD).
+
 ## Follow-ups
 
-- [ ] Measure the brass cap: outside diameter and end-wall thickness.
+- [ ] Choose rev 5 or build guide v1 for the barrel end, then update sheet 1 and the build guide to match.
+- [ ] Measure the die (cap or plug): outside diameter and end-wall thickness.
 - [ ] Update the heater section of [BUILD_GUIDE.md](BUILD_GUIDE.md), which still describes the band heater.
 - [ ] Replace [wiring.png](docs/img/wiring.png) and Part W with sheet 3: thermal fuse on the +24 V side, about 5.2 Ω at check C2, CAN instead of STEP/DIR.
 
