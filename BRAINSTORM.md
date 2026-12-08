@@ -1,0 +1,158 @@
+# Brainstorm Log
+
+Ideas I've considered for this extruder, including the ones I dropped, and why. Final decisions go in the [README's Design Decisions table](README.md#design-decisions). This file keeps the reasoning behind each idea, including the rejected ones.
+
+Status key: **Adopted** (part of the plan), **Backup** (fallback if the plan fails), **Considering** (open), **Rejected** (dropped, with the reason).
+
+Numbers marked "est." are hand calculations, not measurements.
+
+## Summary
+
+| Idea | Area | Status |
+|---|---|---|
+| [Vertical ("top-down") layout](#vertical-top-down-layout) | Frame | Rejected for v1 |
+| [Swappable M6 nozzles in the brass cap](#swappable-m6-nozzles-in-the-brass-cap) | Die | Considering |
+| [Printed drill and tap guide for the cap](#printed-drill-and-tap-guide) | Die | Considering |
+| [Buying a pre-made M6 adapter stack](#buying-a-pre-made-m6-adapter-stack) | Die | Rejected |
+| [Rockwool insulation and cover](#rockwool-insulation-and-cover) | Heater | Considering |
+| [Custom 24 V band heater](#custom-24-v-band-heater) | Heater | Dropped (never shipped) |
+| [Nichrome wire wrap](#nichrome-wire-wrap) | Heater | Adopted (not built yet) |
+| [Cartridge heaters in a split aluminum block](#cartridge-heaters-in-a-split-aluminum-block) | Heater | Backup |
+| [Cartridges C-clamped straight to the barrel](#cartridges-c-clamped-to-the-barrel) | Heater | Rejected |
+| [Aluminum foil instead of a solid block](#aluminum-foil-block) | Heater | Rejected |
+| [Copper wire instead of nichrome](#copper-wire-heater) | Heater | Rejected |
+| [Silicone strip heater](#other-heaters) | Heater | Rejected |
+| [Stock 120/230 V band heater](#other-heaters) | Heater | Rejected |
+
+## Frame
+
+### Vertical (top-down) layout
+
+**Idea:** Stand the machine up so the motors are on top, the barrel points down, and the filament comes straight out the bottom.
+
+**Status:** Rejected for v1. Revisit if the horizontal machine makes oval filament.
+
+- **For:** The filament hangs straight while it's soft and touches nothing, which can make it rounder. It also takes up less bench space.
+- **Against:** Hot air from the heater would rise straight up the barrel into the feed throat. PLA pellets soften around 60 °C, so they could stick and block the feed. The PLA prototype gearbox would sit in that same hot air.
+- **Against:** The plywood base, floor flanges, and tie rods are all laid out for a horizontal machine. Going vertical means a top-heavy tower, and I run this outdoors in wind.
+- **Neutral:** The thrust bearing carries the back-pressure either way.
+- **Plan instead:** Run horizontally, measure diameter and ovality along the strand, and fix any ovality at the exit first (a guide and steady pulling).
+
+## Die
+
+### Swappable M6 nozzles in the brass cap
+
+**Idea:** Copy the ARTME 3D nozzle assembly. Tap the brass die cap M6×1 and screw in standard V6-style 3D printer nozzles instead of drilling a fixed 1.75 mm hole.
+
+**Status:** Considering. Depends on the cap's end-wall thickness, which I still need to measure.
+
+- **For:** Carbon fiber wears dies. A worn nozzle is cheap to replace, and I can measure its bore before and after each CF batch to get wear data.
+- **For:** I can test different bore sizes without drilling new caps. Brass V6 nozzles come in 1.4 and 1.8 mm, which bracket 1.75 mm.
+- **Against:** Hardened steel nozzles only go up to about 1.2 mm, so the larger sizes are brass and will wear.
+- **Against:** The nozzle's narrow channel adds back-pressure. Watch the SERVO42D angle error on the first hot run.
+- **Requirement:** At least 4 mm of thread engagement in the cap. If the wall is thinner, use plain drilled caps instead.
+- **Not planned:** No melt filter screen at first. A fine screen would catch fiber clumps and clog.
+
+### Printed drill and tap guide
+
+**Idea:** Print a cup that fits over the cap with a long guide boss: a 2.5 mm pilot hole for drilling and a 6.1 mm hole for holding the M6 tap square.
+
+**Status:** Considering, together with the M6 nozzle idea. Needs caliper measurements of the cap.
+
+- Being square to the face matters more than being exactly centered. The nozzle's hex seals against the cap face, and the melt fills the cap before reaching the nozzle.
+- Sequence: 2.5 mm pilot through the guide, open to 5.0 mm, tap M6×1. Blunt the drill edges slightly so they don't grab brass.
+- Fallbacks: a shop with a lathe, or just drill more caps to different sizes.
+
+### Buying a pre-made M6 adapter stack
+
+**Idea:** Buy off-the-shelf parts instead of tapping the cap: a 3/4" coupling, a 3/4" × 1/8" NPT bushing, a 1/8" NPT to M6 adapter, and a nozzle.
+
+**Status:** Rejected.
+
+- No one sells a 3/4" pipe cap already tapped M6. ARTME's part uses an M14×1.5 thread and is sold out. Filabot's dies only fit Filabot machines.
+- The stack would stick out ~50–60 mm past the heater and cool the melt (est.).
+- The M6 adapter I found is 6061 aluminum, rated at room temperature. Holding it near 200 °C slowly weakens it.
+- It adds three more threaded joints that could leak.
+
+## Heater
+
+### Rockwool insulation and cover
+
+**Idea:** Wrap the heated zone in rockwool, wrap that in foil, and add a cover.
+
+**Status:** Considering. Recommended either way.
+
+- Insulation doesn't add heat. It only stops heat from escaping.
+- Bare barrel outdoors in wind: about 50 W lost from the heated zone (est.). With 25 mm of rockwool: about 5 W (est.).
+- It would also keep an unheated die extension close to barrel temperature: about a 3 °C drop insulated vs. 25–30 °C bare (est.).
+- Leave the feed zone bare so pellets don't soften early. Leave the die tip and thermocouple clamp exposed.
+- A printed cover is fine if it mounts to the base and never touches the barrel. Wear gloves and a mask when cutting rockwool.
+
+### Custom 24 V band heater
+
+**Idea:** The original plan: a 150 W, 24 V mica band heater ordered from AliExpress, since stock band heaters are almost all mains voltage.
+
+**Status:** Dropped. The order never shipped.
+
+### Nichrome wire wrap
+
+**Idea:** Make my own band heater by winding nichrome resistance wire around the barrel.
+
+**Status:** Adopted. Parts not bought yet.
+
+- **Why:** No machining, wraps the full pipe like a band heater, sized exactly for 24 V, and all parts are available in the US.
+- **Design (est.):** 20 AWG Nichrome 80 at 0.635 Ω/ft. 5.2 Ω gives about 110 W at 24 V and 4.6 A, which takes about 8.25 ft (2.5 m), or about 28 turns at a 2 mm pitch. That heats a zone about 56 mm long at about 2.3 W/cm².
+- At 30 V the same coil makes about 170 W, so the firmware PWM cap limits it.
+- **Build:** Mica (or Kapton) electrical insulation on the pipe, bare wire wound at 2 mm pitch, furnace cement over it, then rockwool. No solder at the ends: fold the ends back and twist, then use screw terminals.
+- **Safety:** Connect the pipe to supply negative so a short trips the bench supply's current limit. Keep the 240 °C thermal fuse in series. Check that the wire-to-pipe resistance reads open before the first heat.
+
+### Cartridge heaters in a split aluminum block
+
+**Idea:** Copy ARTME 3D's heating element: an aluminum block around the barrel holding two 24 V, 40 W, 6 mm cartridge heaters.
+
+**Status:** Backup if the nichrome wrap doesn't work.
+
+- **For:** Cartridges are cheap, standard 24 V parts with fast shipping.
+- **Against:** 80 W total is only enough with insulation. Melting about 0.5 kg/h of PLA takes roughly 45 W (est.).
+- **Against:** ARTME's block is sold out and sized for their barrel, so I'd have to make one.
+- **No-lathe version:** 1/2" 6061 flat bar, a 1-1/16" hole saw for the bore, a slit to the edge like a shaft collar, and an M5 clamp bolt. Drill the two 6 mm cartridge holes in from the edge.
+- **Mounting:** Ream the cartridge holes to 6.0 mm, since a loose fit burns cartridges out. Hold each with an M3 set screw and use high-temperature paste. Use spring washers on the clamp bolts, because aluminum expands about 0.05 mm more than the steel pipe across this bore when hot (est.).
+
+### Cartridges C-clamped to the barrel
+
+**Idea:** Skip the block and C-clamp the cartridges straight onto the pipe.
+
+**Status:** Rejected.
+
+- A round cartridge on a round pipe only touches along a line. Each 40 W cartridge puts out about 10.6 W/cm², and it's only rated for that inside a snug bore. With line contact it overheats and burns out.
+- A C-clamp is fine for holding block halves together during a short bench test.
+
+### Aluminum foil block
+
+**Idea:** Build the heater block out of layered aluminum foil.
+
+**Status:** Rejected.
+
+- Heat moves well along a sheet of foil but badly from one layer to the next. Every layer boundary is a thin air gap, and air conducts about 7,000× worse than aluminum.
+- 6 mm of layered foil insulates about as well as 2 mm of rockwool (est., assuming ~5 µm gaps). The cartridge would burn out.
+
+### Copper wire heater
+
+**Idea:** Use copper wire instead of nichrome for the wrap.
+
+**Status:** Rejected.
+
+- Copper's resistance is about 65× too low. Getting 5.2 Ω would take about 155 m of 20 AWG. A short wrap would need about 36 A at 3 V, which my supply can't provide.
+- Thin enough copper means magnet wire, whose enamel is rated to about 240 °C at best. Copper also oxidizes at those temperatures, and its resistance nearly doubles by 250 °C.
+- Copper heaters do work in PCB heated beds, but those only reach about 110 °C.
+
+### Other heaters
+
+- **Silicone strip or pad heater:** Rejected. Most are rated to about 200–230 °C, which leaves no margin over the melt temperature.
+- **Stock 120/230 V band heater:** Rejected. Keeping mains voltage out of the machine is a fixed decision. Running a 150 W, 120 V band at 30 V only gives about 9 W.
+- **Reordering a 24 V band heater:** Not pursuing. It's another multi-week wait with the same risk.
+
+## Follow-ups
+
+- [ ] Measure the brass cap: outside diameter and end-wall thickness.
+- [ ] Update the heater section of [BUILD_GUIDE.md](BUILD_GUIDE.md), which still describes the band heater.
