@@ -1,5 +1,7 @@
 # Composite Filament Extruder
 
+## Workshop Instagram: [@petercohanlab](https://instagram.com/petercohanlab)
+
 **Peter Cohan** · Home lab · Status: in development
 
 A desktop pellet extruder for making 3D printing filament with controlled additive loadings, starting with chopped carbon fiber in PLA.
