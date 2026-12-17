@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset=utf8>
+<style>html,body{margin:0;background:#eef1f4}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const P = new URLSearchParams(location.search);
+const W = 1600, H = 1000;
+const r = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+r.setSize(W,H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace; r.localClippingEnabled = true;
+document.body.appendChild(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color('#eef1f4');
+s.add(new THREE.HemisphereLight(0xffffff, 0x8a96a3, 1.5));
+const d1 = new THREE.DirectionalLight(0xffffff, 2.2); d1.position.set(-300,700,500); s.add(d1);
+const d2 = new THREE.DirectionalLight(0xffffff, 0.8); d2.position.set(500,200,-400); s.add(d2);
+const cam = new THREE.PerspectiveCamera(+P.get('fov')||32, W/H, 1, 8000);
+cam.position.fromArray(P.get('cam').split(',').map(Number));
+cam.lookAt(new THREE.Vector3(...P.get('tgt').split(',').map(Number)));
+const cut = P.get('cut') === '1';
+const clip = [new THREE.Plane(new THREE.Vector3(1,0,0), 0)];
+const pal = n => n.startsWith('pla_') ? [0x56c96a,.75,0] : (n.startsWith('paht_')||n.startsWith('gear')) ? [0x3b3f45,.8,0] :
+  n.startsWith('motor_drv') ? [0x1f4f8f,.6,.1] : n.startsWith('motor') ? [0x26282b,.55,.2] : n.startsWith('black_') ? [0x34373b,.5,.5] :
+  n.startsWith('brass') ? [0xd4a94e,.4,.3] : n.startsWith('wood') ? [0xd8b98a,.9,0] : n.startsWith('mdf') ? [0xa98b66,.95,0] :
+  n.startsWith('cement') ? [0xe7e2d6,.95,0] : n.startsWith('nichrome') ? [0x8d8f93,.4,.8] :
+  n.startsWith('white') ? [0xf3efe6,.4,0] : [0xb9bec5,.35,.7];
+const buf = await (await fetch('rev5.glb')).arrayBuffer();
+const g = await new GLTFLoader().parseAsync(buf, '');
+g.scene.traverse(o => { if (!o.isMesh) return; const [c,ro,me] = pal(o.name);
+  const plate = o.name.startsWith('pla_plate');
+  o.material = new THREE.MeshStandardMaterial({color:c, roughness:ro, metalness:me, flatShading:true, side:THREE.DoubleSide,
+    transparent: plate && !cut, opacity: plate && !cut ? 0.55 : 1, depthWrite: !(plate && !cut),
+    clippingPlanes: cut ? clip : []});
+  if (cut && o.name === 'white_filament') o.visible = false; });
+s.add(g.scene);
+r.render(s, cam);
+document.title = 'done';
+</script></body></html>

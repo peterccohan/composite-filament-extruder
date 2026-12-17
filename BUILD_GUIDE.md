@@ -16,7 +16,11 @@ Everything needed to build the desktop filament extruder: a 5/8 in ship-auger sc
 | Footprint | 610 × 305 mm (24 × 12 in) plywood |
 
 > [!NOTE]
-> This guide replaces v1 (3/4 in barrel, bulkhead, steel thrust bar, brass cap, band heater, fan). The gearbox is the same in both. The machine renders in `docs/img/m_*.jpg` and the interactive model in [`docs/`](docs/) still show v1 and are kept for history. Printed-part files are not in this repository yet.
+> This guide replaces v1 (3/4 in barrel, bulkhead, steel thrust bar, brass cap, band heater, fan). The gearbox is the same in both. The rev 5 renders are `docs/img/rev5_*.jpg`; the older renders in `docs/img/m_*.jpg` and the interactive model in [`docs/`](docs/) still show v1 and are kept for history. Printed-part files are not in this repository yet.
+
+![Section render of rev 5 cut along the auger axis, seen from the front: the gearbox and motors at the left, the auger hex in the output gear, the thrust stack inside the auger case, pellets' path from the hopper down through the 18 x 32 mm throat onto the auger flight, the MDF block and floor flange, the flight running through the nipple and coupling, and the brass hex plug die at the right.](docs/img/rev5_cut.jpg)
+
+*Concept render, cut along the axis. Positions follow the z table in [Part F](#part-f-frame-and-barrel-stack). The auger case, hopper and MDF leg shapes are approximations.*
 
 ## Contents
 
@@ -251,6 +255,8 @@ Directions are seen from the front (the long edge you work from): motors on the 
 ### H1: Hopper
 
 Set the hopper on the case so its throat lines up with the case's 18 × 32 mm feed opening. Fix it with two short screws or a bead of high-temperature silicone. The case end stays cool, so PETG or PLA is fine.
+
+![Close render of the hopper sitting on top of the auger case: its flat base flange rests on a raised pad around the feed throat and is held by two screws, one at each end of the throat. The MDF block, floor flange with tie-rod nuts, black nipple, thermocouple clamp, cement-covered heater and brass die are in the foreground.](docs/img/rev5_close.jpg)
 
 ### H2: Nichrome coil
 

@@ -228,7 +228,8 @@ Moving to rev 5 changed the heater wire from 20 to 22 AWG (see the nichrome sect
 - [ ] Measure the coupling OD (27.5 mm assumed) and the hex plug's solid end wall.
 - [ ] Measure the flange bolt circle (57 mm assumed) and the collar width.
 - [ ] Measure the printed hopper's volume and throat alignment; decide whether to reprint at about 600 cm³.
-- [ ] Rebuild the 3D renders and the interactive model for rev 5. The current ones show v1.
+- [x] Rebuild the renders for rev 5 (`docs/img/rev5_*.jpg`, script in `scripts/render/`). Auger case, hopper and MDF leg are approximated until their CAD is exported.
+- [ ] Rebuild the interactive model for rev 5 (still v1).
 
 ## Drawings
 

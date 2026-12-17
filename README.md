@@ -6,13 +6,17 @@
 
 A desktop pellet extruder for making 3D printing filament with controlled additive loadings, starting with chopped carbon fiber in PLA.
 
+![Render of the rev 5 extruder on its plywood base: green printed gearbox with two NEMA 17 motors at the left, the dark PAHT-CF auger case with the green hopper on top, an MDF block and black floor flange, the 1/2 in black barrel with the white cement-covered heater and thermocouple, and the brass hex plug die with filament trailing to the right.](docs/img/rev5_hero.jpg)
+
+*Concept render of rev 5 (not built yet). Purchased parts use catalog dimensions; the auger case, hopper and MDF leg are approximated because their CAD is not in this repo.*
+
 ## Why This Exists
 
 My [in-line carbon fiber loading experiment](https://github.com/peterccohan/carbon-fiber-inline-loading) showed that loose fiber can't be added at the printer: it reaches the hotend dry, agglomerates, and clogs the nozzle. Fiber has to be compounded into the polymer *before* printing, at a known weight fraction. This extruder is the tool for doing that, so the next round of experiments can compare filament at measured loadings instead of guessing.
 
 This page is a design log. Build progress, CAD, and test data will be added as each stage is completed.
 
-**Build manual:** [BUILD_GUIDE.md](BUILD_GUIDE.md) has the full rev 5 build: parts, prep, gearbox, barrel stack, nichrome heater, CAN wiring, firmware rules, and first-run checks. The interactive 3D model in [`docs/`](docs/) still shows the earlier v1 layout.
+**Build manual:** [BUILD_GUIDE.md](BUILD_GUIDE.md) has the full rev 5 build: parts, prep, gearbox, barrel stack, nichrome heater, CAN wiring, firmware rules, and first-run checks. Rev 5 renders are in `docs/img/rev5_*.jpg` and are rebuilt by [`scripts/render/`](scripts/render/). The interactive 3D model in [`docs/`](docs/) still shows the earlier v1 layout.
 
 **Brainstorm log:** [BRAINSTORM.md](BRAINSTORM.md) lists ideas I've considered, including ones I dropped, with the reasoning for each.
 
