@@ -198,6 +198,7 @@ Geometry (proposed):
 - Pyramid frustum from the 18 × 32 mm throat to a 90 × 100 mm top, 62 mm tall, then 40 mm of straight walls. Total about 100 mm tall, about 600 cm³.
 - Long walls 30° from vertical, end walls about 29°. The inside corners run about 38° from vertical, the shallowest path in the hopper, so fillet them at 10 mm or more to avoid dead zones.
 - Prints upside down on its rim as now; 60° from the bed needs no supports.
+- Walls 1.6 mm (4 perimeters at 0.4 mm, no infill). Pellet pressure is only about 1 kPa (Janssen, est.), giving about 1 MPa bending stress and 0.3 mm deflection on a 100 mm panel, so thickness is set by handling and sealing, not load. Thicken the mounting flange to 4 mm with screw bosses, and add a 3 mm top rim lip for stiffness.
 
 Flow risk: the throat's short side (18 mm) is only about 4–6 pellet diameters, which is near the bridging limit for slot outlets. The turning auger under it helps. Watch for this in check C4.
 
