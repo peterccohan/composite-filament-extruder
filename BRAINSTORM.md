@@ -26,6 +26,7 @@ Numbers marked "est." are hand calculations, not measurements. Drawings for the 
 | [Mica-insulated heater wire](#mica-insulated-heater-wire) | Heater | Leads only |
 | [Silicone strip heater](#other-heaters) | Heater | Rejected |
 | [Stock 120/230 V band heater](#other-heaters) | Heater | Rejected |
+| [Hopper sizing: about 600 cm³ pyramid](#hopper-size) | Feed | Considering |
 
 ## Frame
 
@@ -178,6 +179,30 @@ Numbers marked "est." are hand calculations, not measurements. Drawings for the 
 - **Stock 120/230 V band heater:** Rejected. Keeping mains voltage out of the machine is a fixed decision. Running a 150 W, 120 V band at 30 V only gives about 9 W.
 - **Reordering a 24 V band heater:** Not pursuing. It's another multi-week wait with the same risk.
 
+## Feed
+
+### Hopper size
+
+**Status: Considering.** Sized from what the machine can actually use, not from the throat.
+
+Output limits (est.):
+
+- 1.75 mm PLA filament is about 3.0 g/m, so a 1 kg spool is about 335 m.
+- Heating PLA from 20 to 180 °C plus melting takes about 320 J/g. The coil is about 110 W, so the hard ceiling is about 1.2 kg/h. With realistic losses (about 45 W into the melt), about 0.5 kg/h.
+- Hand pulling at 1 m/min is about 180 g/h, so the first runs are pull-limited, not heater-limited.
+
+Size: one ~300 g batch between refills, keeping the build guide's rule that the hopper stays at least a third full. With PLA pellet bulk density about 0.75 g/cm³ (est.), that is 400 cm³ usable and about 600 cm³ total (450 g full). That covers 35 min at the heater limit or about 1.5 h of hand pulling. Bigger buys nothing: the pellet pressure at the throat stops rising after a column 2–3 widths tall.
+
+Geometry (proposed):
+
+- Pyramid frustum from the 18 × 32 mm throat to a 90 × 100 mm top, 62 mm tall, then 40 mm of straight walls. Total about 100 mm tall, about 600 cm³.
+- Long walls 30° from vertical, end walls about 29°. The inside corners run about 38° from vertical, the shallowest path in the hopper, so fillet them at 10 mm or more to avoid dead zones.
+- Prints upside down on its rim as now; 60° from the bed needs no supports.
+
+Flow risk: the throat's short side (18 mm) is only about 4–6 pellet diameters, which is near the bridging limit for slot outlets. The turning auger under it helps. Watch for this in check C4.
+
+Composite runs: a full hopper of loose fiber and pellets will segregate (fines and fiber sift down or hang up on the walls), so the fiber fraction drifts along the filament. For fiber passes, premix in weighed 30–50 g charges and top up often so the level stays roughly constant, rather than filling once.
+
 ## Decided: rev 5 barrel end
 
 Two designs were on record. Rev 5 was chosen on Dec 8: its auger case is already printed, it keeps the barrel uncut, and it matches the Lyman screw size. [BUILD_GUIDE.md](BUILD_GUIDE.md) now describes rev 5, and [sheet 5](#drawings) shows the stack.
@@ -201,6 +226,7 @@ Moving to rev 5 changed the heater wire from 20 to 22 AWG (see the nichrome sect
 - [x] Rewrite the build guide for rev 5, the nichrome heater and CAN.
 - [ ] Measure the coupling OD (27.5 mm assumed) and the hex plug's solid end wall.
 - [ ] Measure the flange bolt circle (57 mm assumed) and the collar width.
+- [ ] Measure the printed hopper's volume and throat alignment; decide whether to reprint at about 600 cm³.
 - [ ] Rebuild the 3D renders and the interactive model for rev 5. The current ones show v1.
 
 ## Drawings
