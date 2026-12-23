@@ -26,6 +26,7 @@ Numbers marked "est." are hand calculations, not measurements. Drawings for the 
 | [Mica-insulated heater wire](#mica-insulated-heater-wire) | Heater | Leads only |
 | [Silicone strip heater](#other-heaters) | Heater | Rejected |
 | [Stock 120/230 V band heater](#other-heaters) | Heater | Rejected |
+| [Printed wire-channel circuit board](#printed-wire-channel-circuit-board) | Electronics | Considering (designed, not printed) |
 
 ## Frame
 
@@ -177,6 +178,21 @@ Numbers marked "est." are hand calculations, not measurements. Drawings for the 
 - **Silicone strip or pad heater:** Rejected. Most are rated to about 200–230 °C, which leaves no margin over the melt temperature.
 - **Stock 120/230 V band heater:** Rejected. Keeping mains voltage out of the machine is a fixed decision. Running a 150 W, 120 V band at 30 V only gives about 9 W.
 - **Reordering a 24 V band heater:** Not pursuing. It's another multi-week wait with the same risk.
+
+## Electronics
+
+### Printed wire-channel circuit board
+
+**Idea:** Replace the breadboard with a 3D-printed plate. The ESP32 and CAN transceiver drop their header pins through slots, and 20 AWG solid-core wire sits in printed channels underneath, soldered to the pins.
+
+**Status:** Considering. Rev 2 is designed, not printed. Assembly waits on a soldering iron.
+
+- **For:** Nothing can wiggle loose next to two motors, and it prints on the P1S with wire I can cut to length.
+- **Rev 2 (20 AWG instead of 22):** A 2.1 mm channel can't run beside another at the 2.54 mm pin pitch, so neighbouring pins are wired from opposite sides. Narrowest wall between signals: 1.94 mm.
+- **Open: transceiver header.** The 4-pin slot fits a 4-pin module with its own CANH/CANL screw terminal. A CJMCU-230 has six pins in one row and won't fit. Check the module before printing the full board.
+- **Against:** It needs 10 solder joints, and changing a connection means reprinting or running a loose wire.
+- **Until then:** Female-to-female jumpers do the same four connections for the motor test, if the modules came with their header pins soldered on.
+- **Files:** [`cad/can-esp32-carrier/`](cad/can-esp32-carrier/)
 
 ## Decided: rev 5 barrel end
 
