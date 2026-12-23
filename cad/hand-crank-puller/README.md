@@ -2,6 +2,8 @@
 
 **Status:** designed, not printed or tested yet.
 
+**Build it:** [BUILD_GUIDE.md](BUILD_GUIDE.md) has the parts list, print plates, assembly steps, tests and speed math. Print files are in [`print/`](print/), single parts in [`stl/`](stl/), and the full model is [`hand_cranked_puller.step`](hand_cranked_puller.step).
+
 Pulls filament from the extruder at a steady speed while I turn a crank by hand. It replaces the motorized puller idea, so it needs no third motor or driver.
 
 ![Front view: crank and slip clutch at the front, pull wheel with a sprung bearing roller above it, filament passing between them.](renders/front.png)

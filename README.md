@@ -14,6 +14,8 @@ This page is a design log. Build progress, CAD, and test data will be added as e
 
 **Build manual:** [BUILD_GUIDE.md](BUILD_GUIDE.md) has the full rev 5 build: parts, prep, gearbox, barrel stack, nichrome heater, CAN wiring, firmware rules, and first-run checks. The interactive 3D model in [`docs/`](docs/) still shows the earlier v1 layout.
 
+**Hand-cranked puller:** [cad/hand-crank-puller](cad/hand-crank-puller/) has the renders, print files and its own [build guide](cad/hand-crank-puller/BUILD_GUIDE.md). Designed, not printed yet.
+
 **Brainstorm log:** [BRAINSTORM.md](BRAINSTORM.md) lists ideas I've considered, including ones I dropped, with the reasoning for each.
 
 ## Design Decisions
